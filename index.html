@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Bee Together 앱 소개</title>
+<meta name="claude:search" content="같은 방향으로 가는 사람과 택시를 함께 타는 앱 Bee Together를 소개하는 한 페이지 사이트. 옆으로 넘기면 3D 휴대폰 속 앱 화면, 배경색, 큰 글자가 함께 바뀌고 꿀이 휴대폰을 감는다. 낮과 밤 화면을 바꿔 볼 수 있고, 아래에 실행 영상, 작업 소개, 다른 앱 화면이 있다. App showcase, portfolio landing page, swipe carousel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc629">
+<meta name="description" content="같은 방향으로 가는 사람과 택시를 함께 타는 앱, Bee Together">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1><a class="logo" href="#top"><img src="assets/img/bee-taxi.webp" alt="" width="44" height="42">Bee Together</a></h1>
+  <nav aria-label="페이지 안" data-a="aNav"><a class="go" href="#try" data-t="tryNav">직접 해보기</a><a href="#video" data-t="video">영상</a><a href="#screens" data-t="screens">화면</a></nav>
+  <div class="mode" role="group" aria-label="앱 화면 모드" data-a="aMode"><button id="day" aria-pressed="true" data-t="day">낮</button><button id="night" aria-pressed="false" data-t="night">밤</button></div>
+  <button id="lang" class="lang" lang="en" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+<section id="top" aria-roledescription="슬라이드" aria-label="Bee Together 대표 화면" data-a="aTop">
+  <div class="spread" id="spread"></div>
+  <div class="word" id="wordOld" aria-hidden="true"></div>
+  <div class="word" id="wordNew" aria-hidden="true"></div>
+  <div class="ground" id="ground"></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <img id="flat" alt="" hidden>
+  <div id="infos" aria-live="polite"></div>
+  <div id="spots" role="group" aria-label="화면 속 기능 설명" data-a="aSpots"></div>
+  <div id="hint" data-t="hint" aria-hidden="true">궁금한 곳을 콕 눌러 보세요</div>
+  <div id="guide" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5v17l4.6-4.3 3 6.6 3.2-1.5-3-6.4h6.3z"/></svg></div>
+  <div id="tips" aria-live="polite"></div>
+  <div class="dock">
+    <button class="arrow" id="prev" aria-label="이전 화면" data-a="aPrev"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" id="next" aria-label="다음 화면" data-a="aNext"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+</section>
+
+<section id="video" class="band">
+  <div class="head"><h2 data-t="videoTitle">어떻게 함께 타는지 볼래요?</h2><p data-t="videoText">목적지를 정하고, 함께 타고, 좋았던 사람과 다시 타기까지. 실제 앱 화면으로 담았어요.</p></div>
+  <div class="player" id="player"><video id="film" controls playsinline preload="metadata" poster="assets/video/poster.jpg" src="assets/video/bee-taxi.mp4"></video></div>
+</section>
+
+<section id="try" class="band">
+  <div class="about">
+    <h2 data-t="tryTitle">직접 해보세요</h2>
+    <p data-t="tryText">설치 없이 이 화면에서 앱을 바로 눌러 볼 수 있어요.</p>
+    <ol>
+      <li data-t="try1">목적지를 검색해요</li>
+      <li data-t="try2">함께 타기를 요청해요</li>
+      <li data-t="try3">인원과 선호 성별을 고르고 동승자를 찾아요</li>
+      <li data-t="try4">수락하고 택시가 오는 걸 지켜봐요</li>
+    </ol>
+    <p class="fine" data-t="tryNote">체험판이에요. 실제 택시를 부르거나 결제하지 않아요. 본인 인증 화면은 아무 방식이나 누르면 정보 입력 없이 넘어가요.</p>
+    <div class="acts" id="tryActs" hidden><button id="tryAgain" data-t="tryAgain">처음부터 다시</button><a id="tryFull" target="_blank" rel="noopener" data-t="tryFull">새 창에서 크게 열기</a></div>
+  </div>
+  <div class="device" id="device">
+    <img id="tryPoster" src="assets/shots/welcome.webp" alt="" loading="lazy">
+    <button id="tryStart" data-t="tryStart">체험 시작</button>
+    <p id="tryState" role="status" hidden></p>
+  </div>
+</section>
+
+<section id="case" class="band" hidden>
+  <h2 data-t="caseTitle">이렇게 풀었어요</h2>
+  <dl id="caseList"></dl>
+</section>
+
+<section id="screens" class="band">
+  <div class="head"><h2 data-t="moreTitle">더 구경해 볼래요?</h2><div class="turn"><button class="arrow" id="sPrev" aria-label="왼쪽으로" data-a="aLeft"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button class="arrow" id="sNext" aria-label="오른쪽으로" data-a="aRight"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="앱 화면 모음" data-a="aRail"></ul>
+</section>
+
+</main>
+
+<footer class="band">
+  <div><b>Bee Together</b><p id="who"></p></div>
+  <p><span data-t="note">화면 속 사람 이름, 요금, 평점, 차량 번호는 시연용 예시예요.</span><span id="mapCredit"></span></p>
+</footer>
+
+<script src="content.js"></script>
+<script src="content.en.js"></script>
+<script src="spots.js"></script>
+<script src="assets/shots.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
