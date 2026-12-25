@@ -14,7 +14,7 @@ const EN = {
   SLIDES: [
     { word: ['HOP', 'IN'], title: 'Don’t carry it\nalone.', text: 'Share the ride with someone heading your way, and a long taxi fare feels much lighter.' },
     { word: ['MEET', 'UP'], title: 'Let’s find you\ncompany.', text: 'Just choose how many ride and who you’re comfortable with. We’ll find co-riders going your way. Up to 4, including you.' },
-    { word: ['PAY', 'LESS'], title: 'Pay ₩6,200\nless.', text: 'A sample ride from Incheon Station to Bupyeong Station. The part you share is split evenly.' },
+    { word: ['PAY', 'LESS'], title: 'Pay $13\nless.', text: 'A sample ride from DFW Airport to Dallas Union Station. The part you share is split evenly.' },
     { word: ['RIDE', 'ON'], title: 'See how close\nit is.', text: 'Watch your driver approach on the map, with the time left until you arrive.' },
     { word: ['SAY', 'HI'], title: 'First time?\nNo worries.', text: 'Agree where to meet in chat. Suggest a new route, and call the taxi once everyone agrees.' },
     { word: ['ONE', 'MORE'], title: 'Good ride?\nShare it again.', text: 'Tap Ride again on a past trip to ask the same person once more.' },
